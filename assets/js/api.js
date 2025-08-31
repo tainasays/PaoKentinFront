@@ -16,7 +16,9 @@ class ApiService {
             if (!response.ok) {
                 throw new Error(`Erro HTTP: ${response.status}`);
             }
-            
+            if (response.status === 204) {
+                return null;
+            }
             return await response.json();
         } catch (error) {
             console.error('Erro na requisição:', error);

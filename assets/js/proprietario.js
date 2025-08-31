@@ -26,6 +26,7 @@ class ProprietarioManager {
         try {
             let result;
             if (this.editMode) {
+                // Adiciona o id ao body do pão
                 const id = document.getElementById('paoId').value;
                 const paoAtualizado = { ...pao, id };
                 result = await apiService.atualizarPao(paoAtualizado);
@@ -62,7 +63,9 @@ class ProprietarioManager {
         
         select.innerHTML = '<option value="">Escolha</option>';
         
-        const todasCores = ['AMARELO', 'AZUL', 'VERDE', 'VERMELHO'];
+        const todasCores = [
+            'AMARELO', 'AZUL', 'BRANCO', 'CINZA', 'LARANJA', 'MARROM', 'PRETO', 'ROSA', 'VERDE', 'VERMELHO'
+        ];
         
         todasCores.forEach(cor => {
             const option = document.createElement('option');
@@ -184,10 +187,16 @@ class ProprietarioManager {
 
     getCorHex(pao) {
         const cores = {
-            'AMARELO': '#FFFF00',
-            'AZUL': '#0000FF', 
-            'VERDE': '#008000',
-            'VERMELHO': '#FF0000'
+            'AMARELO': '#facc15',
+            'AZUL': '#3b82f6',
+            'BRANCO': '#f9fafb',
+            'CINZA': '#6b7280',
+            'LARANJA': '#fb923c',
+            'MARROM': '#a16207',
+            'PRETO': '#171717',
+            'ROSA': '#f472b6',
+            'VERDE': '#22c55e',
+            'VERMELHO': '#ef4444'
         };
         return cores[pao.cor] || '#6c757d';
     }

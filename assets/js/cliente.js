@@ -47,34 +47,50 @@ class ClienteManager {
     }
 
     criarCardStatus(fornada) {
-        const isReady = fornada.status === 'Pronto';
-        const cardClass = isReady ? 'ready-status' : 'production-status';
-        const statusIcon = isReady ? '✅' : '⏳';
-        const statusBadgeClass = isReady ? 'bg-success' : 'bg-warning text-dark';
-        
+        let cardClass = 'production-status';
+        let statusIcon = '⏳';
+        let statusBadgeClass = 'bg-warning text-dark';
+        let statusLabel = fornada.status;
+        let timerBlock = '';
+        if (fornada.status === 'Pronto') {
+            cardClass = 'ready-status';
+            statusIcon = '✅';
+            statusBadgeClass = 'bg-success';
+            timerBlock = fornada.tempoRestante > 0 ?
+                `<div class="timer-display">${fornada.tempoRestante} min</div>
+                 <small class="text-white-50">para ficar pronto</small>` :
+                '<div class="ready-message">Prontinho! 🍞</div>';
+        } else if (fornada.status === 'Pão dormido') {
+            cardClass = 'status-dormido';
+            statusIcon = '😴';
+            statusBadgeClass = 'status-dormido';
+            statusLabel = '😴 Pão dormido';
+            timerBlock = '<div class="ready-message status-dormido" style="color:#fff;font-size:1.5rem;">😴 Pão dormido</div>';
+        } else {
+            timerBlock = fornada.tempoRestante > 0 ?
+                `<div class="timer-display">${fornada.tempoRestante} min</div>
+                 <small class="text-muted">para ficar pronto</small>` :
+                '<div class="ready-message">Prontinho! 🍞</div>';
+        }
         return `
             <div class="bread-status-card ${cardClass}">
                 <div class="row align-items-center">
                     <div class="col-md-8">
                         <div class="bread-name">${statusIcon} ${fornada.nomePao}</div>
-                        <small class="${isReady ? 'text-white-50' : 'text-muted'}">
+                        <small class="${cardClass === 'ready-status' ? 'text-white-50' : 'text-muted'}">
                             Fornada #${fornada.id} • Iniciado: ${new Date(fornada.horaInicio).toLocaleString()}
                         </small>
                         <div class="fornada-details">
-                            <small class="${isReady ? 'text-white-50' : 'text-muted'}">
+                            <small class="${cardClass === 'ready-status' ? 'text-white-50' : 'text-muted'}">
                                 Clique para ver mais detalhes da fornada
                             </small>
                         </div>
                     </div>
                     <div class="col-md-4 text-end">
                         <div class="mb-3">
-                            <span class="status-indicator ${statusBadgeClass}">${fornada.status}</span>
+                            <span class="status-indicator ${statusBadgeClass}">${statusLabel}</span>
                         </div>
-                        ${fornada.tempoRestante > 0 ? 
-                            `<div class="timer-display">${fornada.tempoRestante} min</div>
-                             <small class="${isReady ? 'text-white-50' : 'text-muted'}">para ficar pronto</small>` : 
-                            '<div class="ready-message">Prontinho! 🍞</div>'
-                        }
+                        ${cardClass === 'status-dormido' ? '' : timerBlock}
                     </div>
                 </div>
             </div>
